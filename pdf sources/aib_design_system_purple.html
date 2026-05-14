@@ -1,0 +1,369 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap');
+:root {
+  --p50:#EEEDFE; --p100:#CECBF6; --p200:#AFA9EC; --p400:#7F77DD; --p600:#534AB7; --p800:#3C3489; --p900:#26215C;
+  --g50:#FAEEDA; --g200:#EF9F27; --g400:#BA7517; --g600:#854F0B; --g800:#633806;
+  --c50:#FAECE7; --c200:#F0997B; --c400:#D85A30; --c600:#993C1D; --c800:#712B13;
+  --n50:#F1EFE8; --n100:#D3D1C7; --n400:#888780; --n700:#444441;
+  --ink:#1A1730; --paper:#F7F6FF; --paper2:#EEEDFE;
+  --border:rgba(83,74,183,0.13);
+  font-family:'DM Sans',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+.ds{color:var(--ink);line-height:1.6;padding:2rem 0 3rem;}
+.sec{margin-bottom:2.5rem;}
+.sec-lbl{font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--n400);border-bottom:.5px solid var(--border);padding-bottom:8px;margin-bottom:1.25rem;}
+.divider{height:.5px;background:var(--border);margin:2rem 0;}
+
+.brand-row{display:flex;align-items:center;gap:12px;margin-bottom:6px;}
+.logo-mark{width:44px;height:44px;background:var(--p600);border-radius:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.logo-mark svg{width:28px;height:28px;}
+.brand-name{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--p900);line-height:1.1;}
+.brand-name span{color:var(--g400);}
+.brand-tag{font-size:12px;color:var(--n400);margin-top:3px;}
+
+.color-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;}
+.swatch{border-radius:10px;overflow:hidden;border:.5px solid var(--border);}
+.sw-fill{height:60px;}
+.sw-info{padding:8px 10px;background:white;}
+.sw-name{font-size:12px;font-weight:500;color:var(--ink);display:block;}
+.sw-hex{font-size:11px;color:var(--n400);font-family:monospace;}
+.sw-role{font-size:10px;color:var(--n400);margin-top:1px;display:block;}
+
+.type-row{display:flex;align-items:baseline;gap:16px;border-bottom:.5px solid var(--border);padding-bottom:14px;margin-bottom:14px;}
+.type-meta{width:90px;flex-shrink:0;}
+.tm-lbl{font-size:11px;color:var(--n400);display:block;}
+.tm-spec{font-size:10px;font-family:monospace;color:var(--n400);margin-top:2px;display:block;}
+.t-disp{font-family:'Syne',sans-serif;font-size:32px;font-weight:800;color:var(--p900);line-height:1.1;}
+.t-h1{font-family:'Syne',sans-serif;font-size:24px;font-weight:700;color:var(--p900);}
+.t-h2{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:var(--p800);}
+.t-h3{font-family:'DM Sans',sans-serif;font-size:16px;font-weight:500;color:var(--ink);}
+.t-body{font-family:'DM Sans',sans-serif;font-size:15px;color:var(--ink);}
+.t-sm{font-family:'DM Sans',sans-serif;font-size:13px;color:var(--n400);}
+.t-cap{font-family:'DM Sans',sans-serif;font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--n400);}
+.t-link{font-size:15px;color:var(--p600);text-decoration:underline;text-underline-offset:3px;}
+
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px;}
+.btn{display:inline-flex;align-items:center;gap:6px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;border:none;cursor:pointer;border-radius:7px;padding:0 18px;height:40px;text-decoration:none;transition:opacity .15s,transform .1s;}
+.btn:active{transform:scale(.97);}
+.btn-primary{background:var(--p600);color:#fff;}
+.btn-primary:hover{background:var(--p800);}
+.btn-gold{background:var(--g400);color:#fff;}
+.btn-gold:hover{opacity:.88;}
+.btn-coral{background:var(--c400);color:#fff;}
+.btn-coral:hover{opacity:.88;}
+.btn-outline{background:transparent;color:var(--p600);border:1.5px solid var(--p200);}
+.btn-outline:hover{border-color:var(--p600);background:var(--p50);}
+.btn-ghost{background:transparent;color:var(--n400);border:none;}
+.btn-ghost:hover{color:var(--ink);}
+.btn-sm{height:32px;font-size:13px;padding:0 12px;border-radius:6px;}
+.btn-lg{height:50px;font-size:16px;padding:0 30px;border-radius:9px;}
+
+.badge-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+.badge{display:inline-flex;align-items:center;gap:4px;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:500;border-radius:100px;padding:3px 10px;}
+.b-purple{background:var(--p50);color:var(--p800);}
+.b-purple-solid{background:var(--p600);color:#fff;}
+.b-gold{background:var(--g50);color:var(--g600);}
+.b-coral{background:var(--c50);color:var(--c600);}
+.b-neutral{background:var(--n50);color:var(--n700);}
+.b-outline{background:transparent;color:var(--n400);border:.5px solid var(--border);}
+
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;}
+.card{border-radius:12px;padding:1.25rem;border:.5px solid var(--border);background:white;}
+.card-purple{background:var(--p600);color:#fff;border-color:transparent;}
+.card-purple .c-lbl{color:rgba(255,255,255,.5);}
+.card-purple .c-title{color:#fff;}
+.card-purple .c-body{color:rgba(255,255,255,.7);}
+.card-lilac{background:var(--p50);border-color:rgba(83,74,183,.15);}
+.card-gold{background:var(--g50);border-color:rgba(186,117,23,.2);}
+.card-coral{background:var(--c50);border-color:rgba(216,90,48,.15);}
+.c-icon{width:36px;height:36px;border-radius:7px;display:flex;align-items:center;justify-content:center;margin-bottom:12px;font-size:18px;}
+.ci-purple{background:var(--p100);color:var(--p800);}
+.ci-white{background:rgba(255,255,255,.15);color:#fff;}
+.ci-gold{background:var(--g50);color:var(--g600);}
+.ci-coral{background:var(--c50);color:var(--c600);}
+.c-lbl{font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--n400);margin-bottom:4px;}
+.c-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--p900);margin-bottom:5px;}
+.c-body{font-size:13px;color:var(--n400);line-height:1.5;}
+.c-stat{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:var(--p600);line-height:1;margin-bottom:4px;}
+.card-purple .c-stat{color:var(--g200);}
+
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px;}
+.stat-item{text-align:center;padding:16px;background:var(--paper2);border-radius:10px;}
+.stat-num{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:var(--p600);}
+.stat-num span{color:var(--g400);}
+.stat-desc{font-size:12px;color:var(--n400);margin-top:2px;}
+
+.course-card{border-radius:12px;border:.5px solid var(--border);overflow:hidden;background:white;}
+.cc-thumb{height:88px;background:var(--p800);display:flex;align-items:center;justify-content:center;position:relative;}
+.cc-thumb-alt{background:var(--p900);}
+.cc-label{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--p200);letter-spacing:.06em;}
+.cc-body{padding:14px;}
+.cc-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--p900);margin-bottom:7px;}
+.cc-meta{display:flex;align-items:center;gap:8px;}
+.prog-bar{height:4px;background:var(--p100);border-radius:100px;flex:1;overflow:hidden;}
+.prog-fill{height:100%;background:var(--p600);border-radius:100px;}
+.prog-fill-gold{background:var(--g400);}
+
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+
+.input-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:10px;}
+.field{display:flex;flex-direction:column;gap:5px;}
+.f-label{font-size:13px;font-weight:500;color:var(--ink);}
+.f-input{height:40px;border-radius:7px;border:1px solid var(--p100);padding:0 12px;font-size:14px;font-family:'DM Sans',sans-serif;color:var(--ink);background:white;outline:none;width:100%;transition:border-color .15s;}
+.f-input:focus{border-color:var(--p600);box-shadow:0 0 0 3px rgba(83,74,183,.1);}
+.f-input::placeholder{color:var(--n400);}
+.f-hint{font-size:12px;color:var(--n400);}
+.field-err .f-input{border-color:var(--c400);}
+.field-err .f-hint{color:var(--c600);}
+
+.alert{border-radius:7px;padding:12px 14px;font-size:14px;display:flex;gap:10px;align-items:flex-start;border-left-width:3px;border-left-style:solid;border-radius:0;}
+.al-purple{background:var(--p50);color:var(--p800);border-left-color:var(--p600);}
+.al-gold{background:var(--g50);color:var(--g600);border-left-color:var(--g400);}
+.al-coral{background:var(--c50);color:var(--c600);border-left-color:var(--c400);}
+.alert i{flex-shrink:0;font-size:16px;margin-top:1px;}
+
+.nav{display:flex;align-items:center;justify-content:space-between;padding:0 16px;height:52px;background:white;border:.5px solid var(--border);border-radius:12px;}
+.nav-links{display:flex;gap:20px;}
+.nav-link{font-size:13px;color:var(--n400);font-weight:500;text-decoration:none;}
+.nav-link.act{color:var(--p600);}
+
+.tok-grid{display:flex;flex-direction:column;gap:7px;}
+.tok-row{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:var(--paper2);border-radius:7px;}
+.tok-name{font-size:12px;font-weight:500;color:var(--p800);font-family:monospace;}
+.tok-val{font-size:12px;color:var(--n400);font-family:monospace;}
+
+@media(max-width:540px){.two-col,.input-row,.stat-row{grid-template-columns:1fr;}}
+</style>
+
+<div class="ds">
+<h2 class="sr-only">AI Skills for Business design system — purple palette with gold and coral accents</h2>
+
+<div class="sec">
+  <div class="sec-lbl">Brand identity</div>
+  <div class="brand-row">
+    <div class="logo-mark">
+      <svg viewBox="0 0 28 28" fill="none">
+        <rect x="2" y="2" width="11" height="11" rx="3" fill="#CECBF6"/>
+        <rect x="15" y="2" width="11" height="11" rx="3" fill="#EF9F27"/>
+        <rect x="2" y="15" width="11" height="11" rx="3" fill="rgba(255,255,255,0.2)"/>
+        <rect x="15" y="15" width="11" height="11" rx="3" fill="#AFA9EC"/>
+      </svg>
+    </div>
+    <div>
+      <div class="brand-name">AI Skills <span>for Business</span></div>
+      <div class="brand-tag">Practical AI training for Nigerian business owners, teams & freelancers</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<div class="sec">
+  <div class="sec-lbl">Color palette</div>
+  <div class="color-grid">
+    <div class="swatch">
+      <div class="sw-fill" style="background:#534AB7;"></div>
+      <div class="sw-info"><span class="sw-name">Purple</span><span class="sw-hex">#534AB7</span><span class="sw-role">Primary</span></div>
+    </div>
+    <div class="swatch">
+      <div class="sw-fill" style="background:#3C3489;"></div>
+      <div class="sw-info"><span class="sw-name">Purple dark</span><span class="sw-hex">#3C3489</span><span class="sw-role">Hover / depth</span></div>
+    </div>
+    <div class="swatch">
+      <div class="sw-fill" style="background:#EEEDFE;"></div>
+      <div class="sw-info"><span class="sw-name">Lilac</span><span class="sw-hex">#EEEDFE</span><span class="sw-role">Surface / bg</span></div>
+    </div>
+    <div class="swatch">
+      <div class="sw-fill" style="background:#BA7517;"></div>
+      <div class="sw-info"><span class="sw-name">Gold</span><span class="sw-hex">#BA7517</span><span class="sw-role">CTA accent</span></div>
+    </div>
+    <div class="swatch">
+      <div class="sw-fill" style="background:#D85A30;"></div>
+      <div class="sw-info"><span class="sw-name">Coral</span><span class="sw-hex">#D85A30</span><span class="sw-role">Energy / warmth</span></div>
+    </div>
+    <div class="swatch">
+      <div class="sw-fill" style="background:#F1EFE8;border:.5px solid #ddd;"></div>
+      <div class="sw-info"><span class="sw-name">Stone</span><span class="sw-hex">#F1EFE8</span><span class="sw-role">Neutral surface</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<div class="sec">
+  <div class="sec-lbl">Typography</div>
+  <div class="type-row"><div class="type-meta"><span class="tm-lbl">Display</span><span class="tm-spec">Syne 800 · 32px</span></div><div class="t-disp">Train Smarter</div></div>
+  <div class="type-row"><div class="type-meta"><span class="tm-lbl">Heading 1</span><span class="tm-spec">Syne 700 · 24px</span></div><div class="t-h1">Build AI Skills That Pay</div></div>
+  <div class="type-row"><div class="type-meta"><span class="tm-lbl">Heading 2</span><span class="tm-spec">Syne 700 · 18px</span></div><div class="t-h2">Course overview</div></div>
+  <div class="type-row"><div class="type-meta"><span class="tm-lbl">Heading 3</span><span class="tm-spec">DM Sans 500 · 16px</span></div><div class="t-h3">Module 1: Getting started</div></div>
+  <div class="type-row"><div class="type-meta"><span class="tm-lbl">Body</span><span class="tm-spec">DM Sans 400 · 15px</span></div><div class="t-body">Practical AI training designed for the Nigerian business context.</div></div>
+  <div class="type-row"><div class="type-meta"><span class="tm-lbl">Small</span><span class="tm-spec">DM Sans 400 · 13px</span></div><div class="t-sm">5 lessons · 2 hrs 30 min · Certificate included</div></div>
+  <div class="type-row" style="border:none;padding:0;"><div class="type-meta"><span class="tm-lbl">Label</span><span class="tm-spec">DM Sans 500 · 11px caps</span></div><div class="t-cap">Track 1 · Foundations</div></div>
+</div>
+
+<div class="divider"></div>
+
+<div class="sec">
+  <div class="sec-lbl">Buttons</div>
+  <div class="btn-row">
+    <button class="btn btn-primary"><i class="ti ti-player-play" aria-hidden="true"></i> Start learning</button>
+    <button class="btn btn-gold"><i class="ti ti-star" aria-hidden="true"></i> Enroll now</button>
+    <button class="btn btn-coral"><i class="ti ti-bolt" aria-hidden="true"></i> Join workshop</button>
+    <button class="btn btn-outline">View curriculum</button>
+    <button class="btn btn-ghost">Skip for now</button>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-primary btn-sm">Get started</button>
+    <button class="btn btn-gold btn-sm">Upgrade</button>
+    <button class="btn btn-outline btn-sm">Learn more</button>
+    <button class="btn btn-primary btn-lg">Join the next cohort</button>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<div class="sec">
+  <div class="sec-lbl">Badges & tags</div>
+  <div class="badge-row">
+    <span class="badge b-purple-solid">New course</span>
+    <span class="badge b-purple"><i class="ti ti-check" aria-hidden="true"></i> Completed</span>
+    <span class="badge b-gold">Bestseller</span>
+    <span class="badge b-coral"><i class="ti ti-flame" aria-hidden="true"></i> Trending</span>
+    <span class="badge b-neutral">Free preview</span>
+    <span class="badge b-outline">AI Tools</span>
+    <span class="badge b-outline">Freelancers</span>
+    <span class="badge b-purple">Track 2</span>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<div class="sec">
+  <div class="sec-lbl">Cards</div>
+  <div class="card-grid" style="margin-bottom:12px;">
+    <div class="card card-purple">
+      <div class="c-icon ci-white"><i class="ti ti-brain" aria-hidden="true"></i></div>
+      <div class="c-lbl">Track 1</div>
+      <div class="c-title">AI Foundations</div>
+      <div class="c-body">5 modules · 8 lessons · Beginner</div>
+    </div>
+    <div class="card card-gold">
+      <div class="c-icon ci-gold"><i class="ti ti-certificate" aria-hidden="true"></i></div>
+      <div class="c-lbl" style="color:#854F0B;">Achievement</div>
+      <div class="c-title" style="color:#633806;">Workshop complete</div>
+      <div class="c-body" style="color:#854F0B;">You finished AI Voice Avatar module.</div>
+    </div>
+    <div class="card card-coral">
+      <div class="c-icon ci-coral"><i class="ti ti-bolt" aria-hidden="true"></i></div>
+      <div class="c-lbl" style="color:#993C1D;">Live now</div>
+      <div class="c-title" style="color:#712B13;">AI Tools for Freelancers</div>
+      <div class="c-body" style="color:#993C1D;">Cohort 4 · Starts June 2026</div>
+    </div>
+  </div>
+  <div class="stat-row">
+    <div class="stat-item"><div class="stat-num">120<span>+</span></div><div class="stat-desc">leaders trained</div></div>
+    <div class="stat-item"><div class="stat-num">8</div><div class="stat-desc">learning tracks</div></div>
+    <div class="stat-item"><div class="stat-num">4.9<span>★</span></div><div class="stat-desc">avg. rating</div></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<div class="sec">
+  <div class="sec-lbl">Course cards</div>
+  <div class="two-col">
+    <div class="course-card">
+      <div class="cc-thumb"><span class="cc-label">AI SKILLS FOR BUSINESS</span></div>
+      <div class="cc-body">
+        <div class="cc-title">Prompting for productivity</div>
+        <div class="badge-row" style="margin-bottom:10px;"><span class="badge b-purple">Track 2</span><span class="badge b-neutral">5 lessons</span></div>
+        <div class="cc-meta">
+          <span style="font-size:12px;color:var(--n400);">68%</span>
+          <div class="prog-bar"><div class="prog-fill" style="width:68%;"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="course-card">
+      <div class="cc-thumb cc-thumb-alt"><span class="cc-label" style="color:var(--g50);">LIVE WORKSHOP</span></div>
+      <div class="cc-body">
+        <div class="cc-title">AI tools for freelancers</div>
+        <div class="badge-row" style="margin-bottom:10px;"><span class="badge b-coral">Cohort 4</span><span class="badge b-outline">Upcoming</span></div>
+        <div class="cc-meta">
+          <span style="font-size:12px;color:var(--n400);">0%</span>
+          <div class="prog-bar"><div class="prog-fill prog-fill-gold" style="width:0%;"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<div class="sec">
+  <div class="sec-lbl">Form elements</div>
+  <div class="input-row">
+    <div class="field"><label class="f-label">Full name</label><input class="f-input" type="text" placeholder="Yeremi Akpan" /></div>
+    <div class="field"><label class="f-label">Business email</label><input class="f-input" type="email" placeholder="you@company.com" /></div>
+  </div>
+  <div class="field field-err">
+    <label class="f-label">Phone number</label>
+    <input class="f-input" type="text" value="0809" />
+    <span class="f-hint"><i class="ti ti-alert-circle" aria-hidden="true"></i> Enter a valid Nigerian phone number</span>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<div class="sec">
+  <div class="sec-lbl">Alerts & callouts</div>
+  <div style="display:flex;flex-direction:column;gap:8px;">
+    <div class="alert al-purple"><i class="ti ti-bell" aria-hidden="true"></i><span>New cohort opening June 2026 — early bird discount active.</span></div>
+    <div class="alert al-gold"><i class="ti ti-star" aria-hidden="true"></i><span>Your certificate has been generated and sent to your email.</span></div>
+    <div class="alert al-coral"><i class="ti ti-alert-triangle" aria-hidden="true"></i><span>Payment failed. Please verify your card details and try again.</span></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<div class="sec">
+  <div class="sec-lbl">Navigation bar</div>
+  <div class="nav">
+    <div class="brand-row" style="margin:0;">
+      <div class="logo-mark" style="width:30px;height:30px;border-radius:7px;">
+        <svg viewBox="0 0 28 28" fill="none" style="width:19px;height:19px;">
+          <rect x="2" y="2" width="11" height="11" rx="3" fill="#CECBF6"/>
+          <rect x="15" y="2" width="11" height="11" rx="3" fill="#EF9F27"/>
+          <rect x="2" y="15" width="11" height="11" rx="3" fill="rgba(255,255,255,0.2)"/>
+          <rect x="15" y="15" width="11" height="11" rx="3" fill="#AFA9EC"/>
+        </svg>
+      </div>
+      <span class="brand-name" style="font-size:14px;">AI Skills <span>for Business</span></span>
+    </div>
+    <div class="nav-links">
+      <a class="nav-link act" href="#">Courses</a>
+      <a class="nav-link" href="#">Workshops</a>
+      <a class="nav-link" href="#">Community</a>
+    </div>
+    <button class="btn btn-primary btn-sm">Enroll now</button>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<div class="sec">
+  <div class="sec-lbl">Design tokens</div>
+  <div class="tok-grid">
+    <div class="tok-row"><span class="tok-name">--p600</span><span class="tok-val">#534AB7 — primary purple</span></div>
+    <div class="tok-row"><span class="tok-name">--p800</span><span class="tok-val">#3C3489 — purple dark (hover)</span></div>
+    <div class="tok-row"><span class="tok-name">--p50</span><span class="tok-val">#EEEDFE — purple surface / bg</span></div>
+    <div class="tok-row"><span class="tok-name">--g400</span><span class="tok-val">#BA7517 — gold accent (CTA)</span></div>
+    <div class="tok-row"><span class="tok-name">--c400</span><span class="tok-val">#D85A30 — coral (energy)</span></div>
+    <div class="tok-row"><span class="tok-name">font-display</span><span class="tok-val">Syne 700/800 — headings</span></div>
+    <div class="tok-row"><span class="tok-name">font-body</span><span class="tok-val">DM Sans 400/500 — body</span></div>
+    <div class="tok-row"><span class="tok-name">border-radius</span><span class="tok-val">7px (md) · 12px (lg)</span></div>
+  </div>
+</div>
+
+</div>
